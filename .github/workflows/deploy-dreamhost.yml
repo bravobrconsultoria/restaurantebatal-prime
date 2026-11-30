@@ -42,7 +42,7 @@ jobs:
 
       - name: Enviar por rsync
         run: |
-          rsync -avz --delete \
+          rsync -avz \
             -e "ssh -i ~/.ssh/id_dreamhost -o StrictHostKeyChecking=yes" \
             publish/ "${{ vars.DREAMHOST_USER }}@${{ vars.DREAMHOST_HOST }}:${{ vars.DREAMHOST_PATH }}"
 
