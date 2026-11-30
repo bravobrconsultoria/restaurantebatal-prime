@@ -29,7 +29,7 @@
   <link rel="preload" href="assets/img/hero-fundo-poster.webp?v=131c4a45" as="image" type="image/webp">
 
   <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=hero-playback">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -134,11 +134,12 @@
     <!-- ================= Herói com vídeo de fundo ================= -->
     <section class="hero hero-video" id="inicio" aria-labelledby="hero-title">
       <div class="hero-media" aria-hidden="true" data-intro-media>
-        <video autoplay muted loop playsinline preload="auto" poster="assets/img/hero-fundo-poster.webp?v=131c4a45" data-hero-video>
+        <video muted loop playsinline preload="metadata" poster="assets/img/hero-fundo-poster.webp?v=131c4a45" data-hero-video>
           <source src="assets/video/hero-fundo.mp4?v=131c4a45" type="video/mp4">
         </video>
         <span class="hero-scrim"></span>
       </div>
+      <button class="btn btn-ghost-light hero-playback" type="button" data-hero-video-control hidden>Reproduzir v?deo</button>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="kicker" data-intro>Cozinha multicultural · Campinas</p>
@@ -469,6 +470,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/site.js?v=hero-playback"></script>
 </body>
 </html>

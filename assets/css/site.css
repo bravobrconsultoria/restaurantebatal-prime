@@ -169,6 +169,9 @@ table { border-collapse: collapse; }
 }
 .hero-media { position: absolute; inset: 0; z-index: -1; }
 .hero-media video { width: 100%; height: 100%; object-fit: cover; }
+.hero-playback { position: absolute; inset-block-start: 16px; inset-inline-end: 16px; z-index: 1; }
+.hero-playback[hidden] { display: none; }
+.hero-playback.btn { padding-inline: 14px; background: rgba(22, 19, 14, .76); }
 .hero-scrim {
   position: absolute; inset: 0;
   background:

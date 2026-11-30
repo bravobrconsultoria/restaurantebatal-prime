@@ -154,11 +154,34 @@
 
   /* ---------- Vídeo de fundo do herói ---------- */
   const heroVid = $('[data-hero-video]');
-  if (heroVid) {
-    const syncVid = () => { if (reduced()) { heroVid.pause(); heroVid.removeAttribute('autoplay'); } else heroVid.play().catch(() => {}); };
-    syncVid();
-    if (RM.addEventListener) RM.addEventListener('change', syncVid);
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (reduced()) return; if (e.isIntersecting) heroVid.play().catch(() => {}); else heroVid.pause(); }).observe(heroVid);
+  const heroControl = $('[data-hero-video-control]');
+  if (heroVid && heroControl) {
+    heroVid.muted = true;
+
+    const syncControl = () => {
+      heroControl.textContent = heroVid.paused ? 'Reproduzir v?deo' : 'Pausar v?deo';
+    };
+    const playHero = () => heroVid.play().then(syncControl, syncControl);
+    const syncMotion = () => {
+      if (reduced()) heroVid.pause();
+      else playHero();
+    };
+
+    heroVid.addEventListener('playing', syncControl);
+    heroVid.addEventListener('pause', syncControl);
+    heroControl.addEventListener('click', () => {
+      if (heroVid.paused) {
+        if (heroVid.error) heroVid.load();
+        playHero();
+      } else {
+        heroVid.pause();
+      }
+    });
+
+    heroControl.hidden = false;
+    syncControl();
+    syncMotion();
+    if (RM.addEventListener) RM.addEventListener('change', syncMotion);
   }
 
   /* ---------- Cardápio: pílulas que filtram ---------- */
