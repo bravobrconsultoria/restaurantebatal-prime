@@ -154,16 +154,7 @@
 
   /* ---------- Vídeo de fundo do herói ---------- */
   const heroVid = $('[data-hero-video]');
-  if (heroVid) {
-    const syncHeroMotion = () => {
-      const autoplay = !reduced();
-      heroVid.autoplay = autoplay;
-      if (autoplay) heroVid.play().catch(() => {});
-      else heroVid.pause();
-    };
-    syncHeroMotion();
-    if (RM.addEventListener) RM.addEventListener('change', syncHeroMotion);
-  }
+  if (heroVid) heroVid.play().catch(() => {});
 
   /* ---------- Cardápio: pílulas que filtram ---------- */
   const pills = $$('[data-filter]');
