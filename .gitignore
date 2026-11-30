@@ -1,0 +1,10 @@
+# originais do cliente (não vão para publicação)
+materiais/
+IMAGENS/
+# build de publicação e lixo
+publish/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+.env*

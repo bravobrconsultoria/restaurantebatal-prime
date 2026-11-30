@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Batal Cozinha Multicultural — tokens
+   Cores extraídas do logo (Logo Batal_SEM FUNDO.png):
+     dourado #BA973C (marca) · tinta #232321 · folha #438D2A
+   Escala da marca: só luminosidade (mesmo matiz e saturação do dourado).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-wght.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Marca — dourado do logo, 50 → 950 */
+  --brand-50:  #F9F7F0;
+  --brand-100: #F2ECDE;
+  --brand-200: #E5DABD;
+  --brand-300: #DBC68F;
+  --brand-400: #CDB065;
+  --brand-500: #BA973C; /* cor exata do logo */
+  --brand-600: #9A7D32;
+  --brand-700: #7B6428; /* texto dourado sobre fundo claro: 5.3:1 */
+  --brand-800: #5D4B1E;
+  --brand-900: #423515;
+  --brand-950: #271F0C;
+
+  /* Cores secundárias do logo (uso pontual) */
+  --ink-logo: #232321;
+  --leaf: #438D2A;
+
+  /* Neutros e superfícies — off-white tingido pelo dourado */
+  --bg: #FAF6EE;
+  --surface: #F3EDE2;
+  --surface-2: #EAE2D3;
+  --border: rgba(31, 28, 23, 0.12);
+  --border-strong: rgba(31, 28, 23, 0.22);
+
+  /* Texto sobre claro — quase preto puxado para a marca.
+     Rótulo usa 62% (50% não passa AA no fundo claro: 3.3:1). */
+  --ink: #1F1C17;
+  --text: rgba(31, 28, 23, 1);        /* 16.3:1 */
+  --text-body: rgba(31, 28, 23, 0.85);  /* 10.5:1 */
+  --text-muted: rgba(31, 28, 23, 0.66); /* 5.5:1 */
+  --text-subtle: rgba(31, 28, 23, 0.62);/* 4.8:1 */
+  --text-ghost: rgba(31, 28, 23, 0.48); /* 2ª linha de títulos grandes (3:1+) */
+
+  /* Fundo escuro — quase preto puxado para o dourado, nunca #000 */
+  --dark: #16130E;
+  --dark-2: #201C15;
+  --dark-border: rgba(255, 255, 255, 0.12);
+  --on-dark: rgba(255, 255, 255, 1);
+  --on-dark-body: rgba(255, 255, 255, 0.85);
+  --on-dark-muted: rgba(255, 255, 255, 0.62);
+  --on-dark-subtle: rgba(255, 255, 255, 0.5);
+
+  /* Estados */
+  --success: #2E6B1C; /* folha do logo, escurecida para texto (5.9:1) */
+  --warning: #8A5A00;
+  --danger: #A32A1F;
+
+  /* Tipografia */
+  --font-display: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --fs-hero: clamp(2.2rem, 4vw, 4.6rem);
+  --fs-h2: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  --fs-h3: clamp(1.125rem, 1.05rem + .3vw, 1.375rem);
+  --fs-kicker: 0.75rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-num: clamp(2rem, 1.4rem + 2.4vw, 4rem);
+  --fs-btn: 0.875rem;
+
+  /* Espaço — base 4px */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+  --s-20: 80px; --s-24: 96px; --s-32: 128px;
+  --gutter: 16px;
+  --section: var(--s-24);
+  --maxw: 1400px;
+
+  /* Raios */
+  --r-field: 14px;
+  --r-card: 24px;
+  --r-feature: 28px;
+  --r-pill: 999px;
+
+  /* Sombras — longas e suaves, sem brilho */
+  --shadow-1: 0 1px 2px rgba(31, 28, 23, .06), 0 4px 12px rgba(31, 28, 23, .05);
+  --shadow-2: 0 2px 6px rgba(31, 28, 23, .06), 0 18px 40px -12px rgba(31, 28, 23, .18);
+  --shadow-float: 0 4px 10px rgba(31, 28, 23, .08), 0 40px 80px -24px rgba(31, 28, 23, .32);
+
+  /* Tempos e curvas */
+  --t-fast: 160ms;
+  --t-base: 260ms;
+  --t-enter: 800ms;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);           /* ≈ power4.out */
+  --ease-in: cubic-bezier(.5, 0, .75, 0);
+  /* Mola: stiffness 260 · damping 18 · massa 1 (amostrada) */
+  --ease-spring: cubic-bezier(.34, 1.36, .64, 1);
+  --t-spring: 900ms;
+
+  /* Camadas */
+  --z-base: 0; --z-raise: 10; --z-sticky: 40; --z-float: 60; --z-drawer: 100; --z-modal: 1000;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    /* x(t) amostrado em 0.9s: k=260, c=18, m=1 (ζ≈0.56, pico 1.12) */
+    --ease-spring: linear(0, 0.0694, 0.2338, 0.4375, 0.6401, 0.8157, 0.9514, 1.0443, 1.0978,
+      1.1192, 1.1175, 1.1013, 1.0778, 1.0528, 1.0301, 1.0117, 0.9985, 0.9902, 0.9862,
+      0.9855, 0.9868, 0.9894, 0.9924, 0.9953, 0.9978, 0.9996, 1.0009, 1.0015, 1.0018,
+      1.0017, 1.0014, 1.0011, 1.0007, 1.0004, 1.0001, 0.9999, 1);
+  }
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; --section: 112px; }
+}
+@media (min-width: 1200px) {
+  :root { --gutter: 5vw; --section: var(--s-32); }
+}

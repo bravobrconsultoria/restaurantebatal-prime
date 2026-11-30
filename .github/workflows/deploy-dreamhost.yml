@@ -1,0 +1,58 @@
+# Publica o site na DreamHost a cada push na main.
+# Segredos no GitHub (Settings > Secrets and variables > Actions):
+#   DREAMHOST_SSH_KEY       chave privada SSH do usuário da DreamHost
+#   DREAMHOST_KNOWN_HOSTS   saída de: ssh-keyscan SERVIDOR.dreamhost.com
+# Variáveis (aba Variables):
+#   DREAMHOST_USER          usuário SSH/SFTP da DreamHost
+#   DREAMHOST_HOST          servidor (ex.: iad1-shared-b8-12.dreamhost.com)
+#   DREAMHOST_PATH          pasta do domínio (ex.: /home/USUARIO/www.arabeprime.com.br/)
+#   SITE_URL                endereço final (ex.: https://www.arabeprime.com.br/)
+name: Publicar na DreamHost
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dreamhost
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Montar a pasta publish/ só com arquivos públicos
+        run: |
+          mkdir -p publish
+          cp index.html 404.html robots.txt sitemap.xml .htaccess favicon.ico favicon-48.png apple-touch-icon.png publish/
+          cp -r assets publish/
+          echo "Arquivos publicados:" && find publish -type f | sort
+
+      - name: Configurar SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.DREAMHOST_SSH_KEY }}" > ~/.ssh/id_dreamhost
+          chmod 600 ~/.ssh/id_dreamhost
+          echo "${{ secrets.DREAMHOST_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Enviar por rsync
+        run: |
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/id_dreamhost -o StrictHostKeyChecking=yes" \
+            publish/ "${{ vars.DREAMHOST_USER }}@${{ vars.DREAMHOST_HOST }}:${{ vars.DREAMHOST_PATH }}"
+
+      - name: Conferir o site no ar
+        run: |
+          sleep 5
+          code=$(curl -s -o /dev/null -w "%{http_code}" -L "${{ vars.SITE_URL }}")
+          echo "Status: $code"
+          test "$code" = "200"
+          curl -s -L "${{ vars.SITE_URL }}" | grep -q "Batal Cozinha Multicultural"
+          nf=$(curl -s -o /dev/null -w "%{http_code}" "${{ vars.SITE_URL }}nao-existe-$(date +%s)")
+          echo "404 check: $nf"
+          test "$nf" = "404"
