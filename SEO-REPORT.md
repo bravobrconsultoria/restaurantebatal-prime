@@ -37,3 +37,11 @@ O cardápio em batal.com.br permanece um sistema externo. Alterações de indexa
 ## Testes locais
 
 Sintaxe JavaScript e XML, JSON-LD, horários, URL canônica, sitemap, âncoras e arquivos locais validados. O projeto usa HTML estático e dispensa etapa de compilação.
+
+## Validação em produção
+
+- Deploy na DreamHost com sucesso pelo [GitHub Actions](https://github.com/bravobrconsultoria/restaurantebatal-prime/actions/runs/46493143537).
+- A URL canônica, o sitemap e o robots.txt responderam HTTP 200. Uma rota inexistente retornou HTTP 404. O HTTP sem www com /index.html chegou à URL canônica após dois redirecionamentos observados em produção. O cardápio oficial respondeu HTTP 200 ao redirecionar para o menu hospedado na Brendi.
+- No navegador, o título, o logotipo e o autoplay foram conferidos. A categoria Itália exibiu os três pratos esperados. Em viewport de 390 px, a página ficou sem rolagem horizontal e manteve o atributo autoplay.
+- O Lighthouse móvel inicial marcou SEO 100, acessibilidade 97 e performance 78. O teste seguinte, após dar prioridade à capa e corrigir a semântica das abas do cardápio, marcou SEO 100, acessibilidade 100 e performance 83. LCP 4,19 s, CLS 0 e TBT 98 ms no segundo teste.
+- O LCP de laboratório segue acima da meta de 2,5 s. O teste não mede o INP de usuários reais. Use PageSpeed Insights ou Search Console para avaliar dados de campo quando disponíveis.
