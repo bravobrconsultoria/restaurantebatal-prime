@@ -4,16 +4,13 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # HTTPS forçado
+  RewriteCond %{THE_REQUEST} "\s/+index\.html(?:[?\s])" [NC]
+  RewriteRule ^index\.html$ https://www.arabeprime.com.br/ [R=301,L]
+  RewriteCond %{HTTP_HOST} !^www\.arabeprime\.com\.br$ [NC]
+  RewriteRule ^ https://www.arabeprime.com.br%{REQUEST_URI} [R=301,L]
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-  # sem www -> com www (endereço canônico)
-  RewriteCond %{HTTP_HOST} ^arabeprime\.com\.br$ [NC]
-  RewriteRule ^ https://www.arabeprime.com.br%{REQUEST_URI} [L,R=301]
-  # /index.html -> /
-  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
-  RewriteRule ^index\.html$ / [L,R=301]
+  RewriteRule ^ https://www.arabeprime.com.br%{REQUEST_URI} [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>

@@ -32,6 +32,22 @@
   const waHref = (msg) => `https://wa.me/${WA}?text=${encodeURIComponent(msg || WA_MSG)}`;
   $$('[data-wa]').forEach((a) => { a.href = waHref(a.dataset.wa); });
 
+  // Eventos locais para integração futura após consentimento.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    const url = new URL(link.href);
+    let action;
+    if (url.hostname === 'wa.me') action = 'whatsapp_click';
+    if (url.hostname === 'batal.com.br') action = 'menu_click';
+    if (url.protocol === 'tel:') action = 'phone_click';
+    if (url.hostname === 'www.google.com' && url.pathname.startsWith('/maps/dir/')) action = 'directions_click';
+    if (!action) return;
+    document.dispatchEvent(new CustomEvent('batal:conversion', {
+      detail: { event: action, intent: link.hasAttribute('data-pickup') ? 'pickup' : undefined }
+    }));
+  });
+
   /* ---------- Ano ---------- */
   $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 

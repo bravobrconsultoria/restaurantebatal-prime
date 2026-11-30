@@ -1,0 +1,39 @@
+# Auditoria de SEO do Restaurante Batal
+
+## Diagnóstico e prioridades
+
+1. **Alta — SEO local e conversão.** O site HTML estático já apresentava endereço, horários e links de contato, mas almoço, jantar e retirada apareciam com pouca clareza na abertura. A pesquisa pública encontrou horários divergentes no Linktree e no cardápio Brendi. O site segue os horários oficiais fornecidos pelo restaurante.
+2. **Alta — rastreamento e consistência.** A página inicial já tinha canonical, sitemap, robots.txt e Schema Restaurant. O schema incluía coordenadas sem confirmação independente. Havia metadados de compartilhamento incompletos e redirecionamentos que podiam exigir mais de um salto.
+3. **Média — carregamento e mensuração.** A página já usava WebP, fontes locais e lazy loading na galeria. Três scripts eram síncronos no fim do documento. O vídeo decorativo Full HD é o maior recurso e mantém a reprodução automática solicitada para o site. A medição de conversões depende de uma integração autorizada.
+
+## Pesquisa local e estratégia
+
+O [cardápio público do Batal](https://pedido.brendi.com.br/casa-batal-massas-libanesas/) e o [Linktree da marca](https://linktr.ee/batalrestaurante) associam o negócio à Av. Carlos Grimaldi, 300, mas exibem horários diferentes dos fornecidos. O [Di Paolo Campinas](https://dipaolo.com.br/restaurantes/campinas/) usa localização no Galleria e cardápio para atender à intenção de visita. Para o Batal, a oportunidade é combinar Jardim Conceição, almoço e jantar, pratos efetivamente apresentados e retirada. A pesquisa é qualitativa, sem dados de volume, ranking ou competitividade. A presença no Google Business Profile e os dados do Instagram exigem conferência pelo responsável pela conta.
+
+- **Marca e localização** — Restaurante Batal Campinas, cozinha multicultural em Campinas, restaurante no Jardim Conceição, Av. Carlos Grimaldi.
+- **Visita** — almoço em Campinas, jantar em Campinas, região do Shopping Galleria, restaurante que aceita vale-refeição.
+- **Cardápio e pedido** — esfihas, beirutes, shawarmas e pratos executivos em Campinas, cardápio do Batal, pedido para retirada.
+
+## Implementação
+
+- `index.html` — título, descrição, Open Graph e Twitter Cards. JSON-LD com entidades Restaurant, WebSite e WebPage interligadas, mapa por endereço, cardápio, pagamentos e dois turnos de segunda a sábado. Coordenadas omitidas até confirmação. Texto de abertura e de pedidos mais explícito, com o slogan e a estrutura visual preservados.
+- `404.html` — descrição própria e instrução noindex mantida.
+- `.htaccess`, `sitemap.xml` — host canônico HTTPS, redirecionamentos da página inicial e sitemap restrito à URL canônica. O robots.txt já apontava para o sitemap e foi preservado.
+- `assets/js/site.js` — eventos locais `batal:conversion` para WhatsApp, telefone, cardápio e rotas. Links com intenção de retirada emitem `intent: pickup`. Os eventos não enviam dados, não gravam cookies e não incluem destino, telefone ou texto da mensagem. Os scripts passaram a carregar com `defer`, na ordem anterior.
+- Informações sobre localização, horários, pagamento e pedidos já têm seções visíveis e rastreáveis. Guias do Google para [negócios locais](https://developers.google.com/search/docs/appearance/structured-data/local-business), [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) e [recursos de IA](https://developers.google.com/search/docs/appearance/ai-features) orientaram a implementação.
+
+## Checklist para publicação e indexação
+
+- [x] Revisar metadados, idioma, canonical e hierarquia de títulos.
+- [x] Validar o JSON-LD e os caminhos locais referenciados.
+- [ ] Verificar a propriedade no Google Search Console, enviar o sitemap e inspecionar a URL canônica.
+- [ ] Conferir horários, telefone, link de cardápio e retirada no Google Business Profile, Instagram, Linktree e cardápio digital. Corrigir divergências nas plataformas administradas pelo restaurante.
+- [ ] Revisar os dados no Bing Webmaster Tools e enviar o sitemap.
+- [ ] Conectar GA4 ou GTM a partir de IDs reais e de uma solução de consentimento. Registrar os eventos somente quando o envio estiver habilitado. Evento de clique representa intenção, não confirma venda.
+- [ ] Acompanhar Search Console e PageSpeed Insights. Metas de campo no percentil 75: LCP até 2,5 s, INP até 200 ms e CLS até 0,1. Conferir páginas rastreadas, cliques de marca e buscas locais a cada mês.
+
+O cardápio em batal.com.br permanece um sistema externo. Alterações de indexação, categorias, checkout ou analytics nesse sistema dependem do acesso ao projeto correspondente.
+
+## Testes locais
+
+Sintaxe JavaScript e XML, JSON-LD, horários, URL canônica, sitemap, âncoras e arquivos locais validados. O projeto usa HTML estático e dispensa etapa de compilação.
