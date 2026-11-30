@@ -28,7 +28,7 @@ jobs:
       - name: Montar a pasta publish/ só com arquivos públicos
         run: |
           mkdir -p publish
-          cp index.html 404.html robots.txt sitemap.xml .htaccess favicon.ico favicon-48.png apple-touch-icon.png publish/
+          cp index.html 404.html robots.txt sitemap.xml .htaccess favicon.ico favicon-48.png apple-touch-icon.png googlefa6c4a449be397ac.html publish/
           cp -r assets publish/
           echo "Arquivos publicados:" && find publish -type f | sort
 
