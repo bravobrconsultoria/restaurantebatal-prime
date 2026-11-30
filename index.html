@@ -28,9 +28,9 @@
   <link rel="icon" type="image/png" href="favicon-48.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
+  <link rel="preload" href="assets/img/hero-fundo-poster.webp?v=hero-hd" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="assets/fonts/montserrat-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/hero-fundo-poster.webp?v=hero-hd" as="image" type="image/webp">
 
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/site.css?v=logo-nitido">
@@ -310,15 +310,16 @@
         </div>
 
         <div class="pills" role="tablist" aria-label="Filtrar cardápio por cozinha" data-pills>
-          <button class="pill" role="tab" aria-selected="true" data-filter="mais">Mais pedidos</button>
-          <button class="pill" role="tab" aria-selected="false" data-filter="libano">Líbano</button>
-          <button class="pill" role="tab" aria-selected="false" data-filter="italia">Itália</button>
-          <button class="pill" role="tab" aria-selected="false" data-filter="eua">Estados Unidos</button>
-          <button class="pill" role="tab" aria-selected="false" data-filter="brasil">Brasil</button>
-          <button class="pill" role="tab" aria-selected="false" data-filter="doces">Sobremesas</button>
+          <button class="pill" role="tab" aria-selected="true" aria-controls="resultados-cardapio" data-filter="mais">Mais pedidos</button>
+          <button class="pill" role="tab" aria-selected="false" aria-controls="resultados-cardapio" data-filter="libano">Líbano</button>
+          <button class="pill" role="tab" aria-selected="false" aria-controls="resultados-cardapio" data-filter="italia">Itália</button>
+          <button class="pill" role="tab" aria-selected="false" aria-controls="resultados-cardapio" data-filter="eua">Estados Unidos</button>
+          <button class="pill" role="tab" aria-selected="false" aria-controls="resultados-cardapio" data-filter="brasil">Brasil</button>
+          <button class="pill" role="tab" aria-selected="false" aria-controls="resultados-cardapio" data-filter="doces">Sobremesas</button>
         </div>
 
-        <ul class="dishes" data-dishes role="tabpanel" aria-live="polite">
+        <div id="resultados-cardapio" role="tabpanel" aria-label="Pratos da categoria" aria-live="polite">
+        <ul class="dishes" data-dishes>
           <!-- Líbano -->
           <li class="dish dish-lead" data-origin="mais libano"><a href="https://batal.com.br" target="_blank" rel="noopener"><span class="dish-img"><img src="assets/img/esfiha-carne.webp" width="900" height="900" alt="Esfiha aberta de carne no prato azul com a marca Batal" loading="lazy"></span><span class="dish-body"><span class="dish-name">Esfiha de Carne Bovina</span><span class="dish-desc">Massa caseira de receita libanesa e muita carne. Sem excesso de cebola ou tomate para fazer volume.</span><span class="dish-more">Ver no cardápio <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></a></li>
           <li class="dish" data-origin="mais libano"><a href="https://batal.com.br" target="_blank" rel="noopener"><span class="dish-img"><img src="assets/img/shawarma.webp" width="900" height="900" alt="Shawarma enrolado em papel, no prato azul" loading="lazy"></span><span class="dish-body"><span class="dish-name">Shawarma de Kafta</span><span class="dish-desc">Pão árabe, kafta, mix de saladas, tomate e molho de zaatar.</span></span></a></li>
@@ -354,6 +355,7 @@
           <li class="dish" data-origin="doces" hidden><a href="https://batal.com.br" target="_blank" rel="noopener"><span class="dish-img"><img src="assets/img/doce-chocolate-branco-morango.webp" width="900" height="900" alt="Esfiha doce de chocolate branco com morango" loading="lazy"></span><span class="dish-body"><span class="dish-name">Chocolate Branco com Morango</span><span class="dish-desc">Chocolate branco e pedaços de morango.</span></span></a></li>
           <li class="dish" data-origin="doces" hidden><a href="https://batal.com.br" target="_blank" rel="noopener"><span class="dish-img"><img src="assets/img/doce-leite-banana.webp" width="900" height="900" alt="Esfiha doce de doce de leite com banana" loading="lazy"></span><span class="dish-body"><span class="dish-name">Doce de Leite com Banana</span><span class="dish-desc">Doce de leite e banana.</span></span></a></li>
         </ul>
+        </div>
 
         <div class="menu-foot">
           <div class="promo" data-reveal>
@@ -539,6 +541,6 @@
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script defer src="assets/js/site.js?v=seo-20261130"></script>
+  <script defer src="assets/js/site.js?v=seo-local"></script>
 </body>
 </html>

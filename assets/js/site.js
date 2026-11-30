@@ -342,7 +342,6 @@
       const n = ORDER[(ORDER.indexOf(st.dish) + 1) % ORDER.length];
       nextName.textContent = MD[n].name;
       nextImg.src = mImg(n, MD[n].def);
-      next.setAttribute('aria-label', `Próximo prato: ${MD[n].name}`);
     }
 
     /* prato: sai para um lado, o novo entra do outro com mola */
