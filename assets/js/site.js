@@ -154,34 +154,15 @@
 
   /* ---------- Vídeo de fundo do herói ---------- */
   const heroVid = $('[data-hero-video]');
-  const heroControl = $('[data-hero-video-control]');
-  if (heroVid && heroControl) {
-    heroVid.muted = true;
-
-    const syncControl = () => {
-      heroControl.textContent = heroVid.paused ? 'Reproduzir v?deo' : 'Pausar v?deo';
+  if (heroVid) {
+    const syncHeroMotion = () => {
+      const autoplay = !reduced();
+      heroVid.autoplay = autoplay;
+      if (autoplay) heroVid.play().catch(() => {});
+      else heroVid.pause();
     };
-    const playHero = () => heroVid.play().then(syncControl, syncControl);
-    const syncMotion = () => {
-      if (reduced()) heroVid.pause();
-      else playHero();
-    };
-
-    heroVid.addEventListener('playing', syncControl);
-    heroVid.addEventListener('pause', syncControl);
-    heroControl.addEventListener('click', () => {
-      if (heroVid.paused) {
-        if (heroVid.error) heroVid.load();
-        playHero();
-      } else {
-        heroVid.pause();
-      }
-    });
-
-    heroControl.hidden = false;
-    syncControl();
-    syncMotion();
-    if (RM.addEventListener) RM.addEventListener('change', syncMotion);
+    syncHeroMotion();
+    if (RM.addEventListener) RM.addEventListener('change', syncHeroMotion);
   }
 
   /* ---------- Cardápio: pílulas que filtram ---------- */
