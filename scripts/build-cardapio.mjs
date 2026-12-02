@@ -11,14 +11,14 @@ const date = '2026-12-02';
 const categories = [
   [
     "marmitas-executivas",
-    "Marmitas executivas",
+    "Pratos/Marmitas executivas",
     "Pratos executivos para almoço ou jantar no Jardim Conceição, em Campinas. Escolha entre frango, carnes, kafta e falafel vegetariano e confira os acompanhamentos no cardápio de pedidos.",
     "pratos/frango-grelhado",
     "Filé de frango grelhado|pratos/frango-grelhado\nFrango desfiado com especiarias|pratos/frango-desfiado\nFrango à milanesa crocante|pratos/frango-milanesa\nTulipas de frango com limão\nPernil desfiado defumado|pratos/pernil-desfiado\nBisteca suína com limão e cebola roxa|pratos/bisteca\nPanceta crocante com limão|pratos/panceta\nKafta árabe com cebola roxa e limão|pratos/kafta\nCarne de panela com cenoura e mandioca|pratos/carne-panela\nBife em tiras com cebola roxa|pratos/bife-tiras\nBife em tiras cremoso com Catupiry|pratos/bife-cremoso\nCarne moída de esfiha libanesa com limão|pratos/carne-moida\nBife em tiras a cavalo especial|pratos/bife-cavalo\nFalafel vegetariano de grão-de-bico|pratos/falafel"
   ],
   [
     "combos-executivos",
-    "Combos de marmitas",
+    "Combos de Pratos/Marmitas",
     "Combine uma marmita com bebida e sobremesa ou escolha opções para duas ou três pessoas. Consulte o cardápio de pedidos para ver disponibilidade e complementos.",
     "pratos/frango-grelhado",
     "Filé de frango grelhado + bebida + sobremesa\nFrango desfiado + bebida + sobremesa\nPernil defumado + bebida + sobremesa\nDupla Batal: frango BBQ e pernil BBQ\nDupla do Dia: duas marmitas de frango BBQ\nTrio Amigos: frango BBQ, pernil BBQ e bisteca suína"
@@ -136,7 +136,7 @@ const grid = categories.map(([slug, title, desc, image], i) =>
 ).join('\n');
 
 writePage(base, render({
-  path: base, title: 'Cardápio', description: 'Explore o cardápio do Restaurante Batal no Jardim Conceição, em Campinas. Veja marmitas, combos, parmegianas, lanches, shawarmas e esfihas para retirada.',
+  path: base, title: 'Cardápio', description: 'Explore o cardápio do Restaurante Batal no Jardim Conceição, em Campinas. Veja pratos/marmitas, combos, parmegianas, lanches, shawarmas e esfihas para retirada.',
   hero: 'pratos/frango-grelhado', alt: heroAlts[0],
   body: '<section aria-labelledby="categorias"><h2 id="categorias">Categorias do cardápio</h2><ul class="catalog-grid" role="list">\n' + grid + '\n</ul></section>'
 }));
