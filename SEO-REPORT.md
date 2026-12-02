@@ -45,3 +45,11 @@ Sintaxe JavaScript e XML, JSON-LD, horários, URL canônica, sitemap, âncoras e
 - No navegador, o título, o logotipo e o autoplay foram conferidos. A categoria Itália exibiu os três pratos esperados. Em viewport de 390 px, a página ficou sem rolagem horizontal e manteve o atributo autoplay.
 - O Lighthouse móvel inicial marcou SEO 100, acessibilidade 97 e performance 78. O teste seguinte, após dar prioridade à capa e corrigir a semântica das abas do cardápio, marcou SEO 100, acessibilidade 100 e performance 83. LCP 4,19 s, CLS 0 e TBT 98 ms no segundo teste.
 - O LCP de laboratório segue acima da meta de 2,5 s. O teste não mede o INP de usuários reais. Use PageSpeed Insights ou Search Console para avaliar dados de campo quando disponíveis.
+
+## Ampliação do cardápio em dezembro de 2026
+
+A seção /cardapio/ reúne oito categorias e 87 opções com base no menu fornecido. Cada página tem canonical, metadados próprios, dados estruturados e navegação por categoria. O sitemap inclui a home, o índice e as oito categorias. As fotos dos pratos foram usadas nas opções correspondentes. Itens sem foto identificada aparecem em texto.
+
+Para editar os itens, atualize scripts/build-cardapio.mjs e execute node scripts/build-cardapio.mjs. O comando recria as páginas estáticas e o sitemap. Atualize a data de modificação no gerador ao mudar o conteúdo.
+
+Validação local concluída para as dez URLs, títulos, descrições, canonical, sintaxe de JSON-LD e sitemap, links e imagens. O arquivo de verificação do Google permanece no deploy.

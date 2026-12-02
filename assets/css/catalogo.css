@@ -1,0 +1,30 @@
+.catalog-header { justify-content: space-between; }
+.catalog-header nav, .catalog-crumb, .catalog-actions, .catalog-related ul { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.catalog-header nav a, .catalog-related a { font-weight: 700; }
+.catalog { padding-block: clamp(24px, 5vw, 64px) 72px; }
+.catalog-crumb, .catalog-grid { list-style: none; padding: 0; }
+.catalog-crumb li + li::before { content: "/"; margin-inline-end: 16px; color: var(--text-muted); }
+.catalog-intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(24px, 5vw, 72px); margin-block: 30px 52px; }
+.catalog-intro h1, .catalog h2, .catalog h3 { font-family: var(--font-display); text-wrap: balance; }
+.catalog-intro h1 { font-size: clamp(2.1rem, 5.5vw, 4.5rem); line-height: 1.05; margin-block: 10px 16px; }
+.catalog-intro p:not(.kicker) { max-width: 54ch; }
+.catalog-actions { margin-block-start: 24px; }
+.catalog-intro img, .catalog-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--brand-100); }
+.catalog-intro img { border-radius: 20px; }
+.catalog h2 { font-size: clamp(1.45rem, 3vw, 2.25rem); margin-block-end: 20px; }
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); align-items: start; gap: 18px; }
+.catalog-card { min-width: 0; overflow: hidden; border-radius: 16px; background: var(--brand-100); }
+.catalog-card a { display: block; color: inherit; text-decoration: none; }
+.catalog-card a:hover h3 { text-decoration: underline; }
+.catalog-card a:focus-visible { outline-offset: -4px; }
+.catalog-card div { padding: 16px; }
+.catalog-card h3 { font-size: 1.05rem; }
+.catalog-card p { margin-block-start: 8px; font-size: .95rem; }
+.catalog-related { margin-block-start: 44px; }
+.catalog-related ul { padding: 0; list-style: none; }
+.catalog-footer { padding-block: 30px; }
+@media (max-width: 680px) {
+  .catalog-intro { grid-template-columns: 1fr; }
+  .catalog-header .brand img { height: 76px; }
+  .catalog-header { height: 88px; }
+}

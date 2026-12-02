@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir -p publish
           cp index.html 404.html robots.txt sitemap.xml .htaccess favicon.ico favicon-48.png apple-touch-icon.png googlefa6c4a449be397ac.html publish/
-          cp -r assets publish/
+          cp -r assets cardapio publish/
           echo "Arquivos publicados:" && find publish -type f | sort
 
       - name: Configurar SSH

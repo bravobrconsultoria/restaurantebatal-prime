@@ -6,6 +6,8 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteCond %{THE_REQUEST} "\s/+index\.html(?:[?\s])" [NC]
   RewriteRule ^index\.html$ https://www.arabeprime.com.br/ [R=301,L]
+  RewriteCond %{THE_REQUEST} "\s/+cardapio/[^?\s]*index\.html(?:[?\s])" [NC]
+  RewriteRule ^(cardapio/(?:[a-z0-9-]+/)?)index\.html$ https://www.arabeprime.com.br/$1 [R=301,L]
   RewriteCond %{HTTP_HOST} !^www\.arabeprime\.com\.br$ [NC]
   RewriteRule ^ https://www.arabeprime.com.br%{REQUEST_URI} [R=301,L]
   RewriteCond %{HTTPS} !=on

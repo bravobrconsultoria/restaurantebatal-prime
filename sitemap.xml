@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.arabeprime.com.br/</loc>
-    <lastmod>2026-11-30</lastmod>
-
-  </url>
+  <url><loc>https://www.arabeprime.com.br/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.arabeprime.com.br/cardapio/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.arabeprime.com.br/cardapio/marmitas-executivas/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.arabeprime.com.br/cardapio/combos-executivos/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.arabeprime.com.br/cardapio/parmegianas-e-massas/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.arabeprime.com.br/cardapio/burgueres-e-lanches/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.arabeprime.com.br/cardapio/shawarmas-e-beirutes/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.arabeprime.com.br/cardapio/lanches-no-pao-libanes/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.arabeprime.com.br/cardapio/esfihas-kibes-e-falafel/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.arabeprime.com.br/cardapio/esfihas-doces/</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>
